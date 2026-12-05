@@ -1,0 +1,26 @@
+name: commitlint
+on:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  commitlint:
+    # Only PRs carry a commit range and title; Dependabot titles often exceed 70 chars.
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Pull config
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .zoftko-github
+          persist-credentials: false
+      - name: Install dependencies
+        run: npm install --prefix .zoftko-github @commitlint/cli @commitlint/config-conventional
+      - name: Lint
+        run: npm exec --prefix .zoftko-github -- commitlint --config .zoftko-github/commitlint.config.mjs --from ${{ github.event.pull_request.base.sha }} --to ${{ github.event.pull_request.head.sha }} --verbose
