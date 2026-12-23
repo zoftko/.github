@@ -1,0 +1,11 @@
+[global]
+exclude = [".zoftko-github"]
+
+[MD013]
+line-length = 119
+reflow = true
+tables = false
+
+[MD060]
+enabled = true
+style = "aligned"
