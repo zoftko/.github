@@ -1,0 +1,21 @@
+extends = "rumdl.toml"
+
+[global]
+include = ["**/docs/design.md"]
+
+[MD043]
+headings = [
+  "?",
+  "## Introduction and Goals", "*",
+  "## Architecture Constraints", "*",
+  "## Context and Scope", "*",
+  "## Solution Strategy", "*",
+  "## Building Block View", "*",
+  "## Runtime View", "*",
+  "## Deployment View", "*",
+  "## Cross-cutting Concepts", "*",
+  "## Architecture Decisions", "*",
+  "## Quality Requirements", "*",
+  "## Risks and Technical Debts", "*",
+  "## Glossary", "*",
+]

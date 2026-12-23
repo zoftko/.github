@@ -19,3 +19,5 @@ jobs:
       - uses: pre-commit/action@v3.0.1
   commitlint:
     uses: ./.github/workflows/commitlint.yaml
+  markdown:
+    uses: ./.github/workflows/markdown.yaml
