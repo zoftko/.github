@@ -7,7 +7,7 @@ jobs:
   commitlint:
     # Only PRs carry a commit range and title; Dependabot titles often exceed 70 chars.
     if: github.event_name == 'pull_request' && github.event.pull_request.user.login != 'dependabot[bot]'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
     steps:
       - uses: actions/checkout@v7
         with:
